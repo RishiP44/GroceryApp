@@ -1,27 +1,26 @@
-# TODO (Performance Team)
+# TODO (Performance Team 4)
 
 ## Setup
-- Initialize the `performance/` folder.
-- Install necessary load testing tools (e.g., `npm install --save-dev autocannon` or configure a tool like k6 or JMeter).
-- Establish the baseline performance criteria defined in the PRD (Support at least 50 concurrent users, API response time under 200ms).
-- Create performance test script placeholders for read-heavy and write-heavy workloads.
+- Ensure load testing tools (`autocannon`, `k6`, or `JMeter`) are installed in the `performance/` directory.
+- Review the new Mongoose/MongoDB backend architecture over the previous SQLite approach and identify potential bottlenecks (e.g., connection pooling, index usage).
 
-## Core Development
-- Write a load test scenario targeting `GET /api/items` to simulate 50 concurrent users fetching the grocery list.
-- Write a load test scenario targeting `POST /api/items` to simulate bursts of simultaneous insertions.
-- Write load test scenarios for modifying the records (`PUT` / `PATCH`) and `DELETE` events, focusing on concurrent transactions causing locks.
+## Performance Test Plan Document
+- Create a formal Performance Test Plan (`performance/Performance_Test_Plan.md`).
+- Define the baseline parameters you intend to test (e.g., simulating 50-100 concurrent users accessing lists simultaneously).
+- Detail scenarios testing the overhead of the new Authentication flow (`bcrypt` hashing is historically CPU intensive under load).
 
-## Integration
-- Run the developed baseline traffic simulation against the locally active backend server.
-- Monitor console outputs, application stability, and memory/CPU exhaustion.
-- Measure the median and 95th percentile response times, verifying they stay beneath the 200ms threshold during peak test intervals.
+## Script Development & Execution
+- Write a basic load test script that hits the `POST /api/auth/login` endpoint to gather a token.
+- Write a script that hits `GET /api/items` with the retrieved token to measure read throughput on MongoDB.
+- Write a script targeting database writes (`POST /api/items`).
+- Execute these load tests against the locally running server.
 
-## Testing / Validation
-- Pinpoint and log specifically which API endpoints demonstrate slow down under stress.
-- Watch meticulously for specific SQLite concurrency faults (like `SQLITE_BUSY: database is locked`) that may occur on concurrent writes.
-- Construct actionable optimization suggestions for the Backend team (e.g., database indexing or caching recommendations) if delays exceed the 200ms SLA.
+## Summary of Findings
+- Monitor system resources (CPU, Memory, MongoDB connections) during execution.
+- Record key metrics: Requests per second, Median Response Time, 95th Percentile Response Time, Error Rate.
+- Provide a summary of findings explaining how MongoDB handled the load compared to the baseline expectations.
+- Create actionable recommendations for any found performance degradation (e.g., "Add MongoDB indexes to user fields" or "Increase Node.js thread pool").
 
-## Finalization
-- Produce a structured Performance Report exhibiting the final Response Times, Requests Per Second (Throughput), and measured Error Rates.
-- Compile any provided recommendations targeting bottleneck areas within the backend API.
-- Refine load testing scripts so they can be smoothly re-run periodically via a consolidated CLI command (e.g., `npm run perf-test`).
+## Documentation & Demo
+- Update README documentation detailing how to execute the performance test script.
+- Provide the generated Summary of Findings as part of the assignment deliverables.
