@@ -1,0 +1,291 @@
+# 📘 API Contract
+
+**Project:** Grocery Shopping List Application
+**Version:** 1.0
+**Status:** Draft
+
+---
+
+# 1. PURPOSE
+
+This document defines how the frontend and backend communicate.
+
+The goal is:
+
+* Keep request/response formats consistent
+* Avoid breaking integration
+* Ensure both teams work independently but stay aligned
+
+---
+
+# 2. BASE CONFIGURATION
+
+## Base URL
+
+```id="6jv2pk"
+http://localhost:3000/api
+```
+
+## Data Format
+
+* All requests and responses use JSON
+* Content-Type: `application/json`
+
+---
+
+# 3. COMMON RESPONSE FORMAT
+
+## Success Response
+
+```json id="0h9g3x"
+{
+  "success": true,
+  "data": {},
+  "message": "optional"
+}
+```
+
+## Error Response
+
+```json id="6bc9dx"
+{
+  "success": false,
+  "error": "Error message"
+}
+```
+
+---
+
+# 4. DATA MODEL
+
+## Item Object
+
+```json id="g9w2v1"
+{
+  "id": 1,
+  "name": "Milk",
+  "quantity": "2",
+  "category": "Dairy",
+  "purchased": false
+}
+```
+
+---
+
+# 5. API ENDPOINTS
+
+---
+
+## 5.1 GET /items
+
+### Description
+
+Retrieve all grocery items
+
+### Request
+
+No body required
+
+### Response
+
+```json id="q2x7tm"
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "name": "Milk",
+      "quantity": "2",
+      "category": "Dairy",
+      "purchased": false
+    }
+  ]
+}
+```
+
+---
+
+## 5.2 POST /items
+
+### Description
+
+Create a new grocery item
+
+### Request
+
+```json id="j8n1wp"
+{
+  "name": "Bread",
+  "quantity": "1",
+  "category": "Bakery"
+}
+```
+
+### Validation Rules
+
+* name → required
+* quantity → required
+* category → optional
+
+### Response
+
+```json id="a6t4vd"
+{
+  "success": true,
+  "data": {
+    "id": 2,
+    "name": "Bread",
+    "quantity": "1",
+    "category": "Bakery",
+    "purchased": false
+  }
+}
+```
+
+---
+
+## 5.3 PUT /items/:id
+
+### Description
+
+Update an existing item
+
+### Request
+
+```json id="y3c9hx"
+{
+  "name": "Brown Bread",
+  "quantity": "2",
+  "category": "Bakery"
+}
+```
+
+### Response
+
+```json id="z1k8rp"
+{
+  "success": true,
+  "data": {
+    "id": 2,
+    "name": "Brown Bread",
+    "quantity": "2",
+    "category": "Bakery",
+    "purchased": false
+  }
+}
+```
+
+---
+
+## 5.4 PATCH /items/:id/toggle
+
+### Description
+
+Toggle purchased status
+
+### Request
+
+No body required
+
+### Response
+
+```json id="f5m2jc"
+{
+  "success": true,
+  "data": {
+    "id": 2,
+    "purchased": true
+  }
+}
+```
+
+---
+
+## 5.5 DELETE /items/:id
+
+### Description
+
+Delete an item
+
+### Request
+
+No body required
+
+### Response
+
+```json id="k7d4lz"
+{
+  "success": true,
+  "message": "Item deleted successfully"
+}
+```
+
+---
+
+# 6. ERROR HANDLING
+
+## Example: Missing Required Fields
+
+```json id="x4w9np"
+{
+  "success": false,
+  "error": "Name is required"
+}
+```
+
+## Example: Item Not Found
+
+```json id="v2t6bg"
+{
+  "success": false,
+  "error": "Item not found"
+}
+```
+
+---
+
+# 7. STATUS CODES
+
+* 200 → Success
+* 201 → Created
+* 400 → Bad Request
+* 404 → Not Found
+* 500 → Server Error
+
+---
+
+# 8. FRONTEND RULES
+
+* Must follow this contract exactly
+* Do not assume extra fields
+* Handle success and error responses
+* Do not hardcode responses
+
+---
+
+# 9. BACKEND RULES
+
+* Must return data in defined format
+* Must validate all inputs
+* Must not change response structure without communication
+
+---
+
+# 10. INTEGRATION NOTES
+
+* Frontend can start using mock data with this structure
+* Backend must match this contract exactly
+* Any change must be discussed before implementation
+
+---
+
+# 11. SUMMARY
+
+This API contract ensures that:
+
+* Frontend and backend can work independently
+* Integration is predictable
+* Errors are handled consistently
+* Development remains structured
+
+---

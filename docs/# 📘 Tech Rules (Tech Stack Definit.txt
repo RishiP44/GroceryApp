@@ -1,0 +1,271 @@
+# 📘 Tech Rules (Tech Stack Definition)
+
+**Project:** Grocery Shopping List Application
+**Version:** 1.0
+**Status:** Draft
+
+---
+
+# 1. PURPOSE
+
+This document defines the technologies, coding rules, and development guidelines for the project.
+
+The goal is to:
+
+* Keep everyone consistent
+* Avoid conflicts and confusion
+* Make integration easier
+* Maintain clean and readable code
+
+---
+
+# 2. TECH STACK
+
+## Frontend (Team 2)
+
+* HTML
+* CSS
+* JavaScript (Vanilla JS)
+
+## Backend (Team 1)
+
+* Node.js (v18+)
+* Express.js
+
+## Database
+
+* SQLite
+
+## Testing (Team 3)
+
+* Vitest / Mocha (API testing)
+* Supertest
+
+## Performance Testing (Team 4)
+
+* Basic load testing tools (e.g., autocannon or similar)
+
+---
+
+# 3. GENERAL RULES
+
+* Keep code simple and readable
+* Do not overcomplicate logic
+* Use consistent naming across the project
+* Follow folder structure strictly
+* Do not duplicate code unnecessarily
+
+---
+
+# 4. FRONTEND RULES (Team 2)
+
+## Structure
+
+```id="6s0drf"
+frontend/
+├── components/
+├── pages/
+├── services/
+├── styles/
+```
+
+## Rules
+
+* Use camelCase for variables and functions
+* Keep UI and logic separate
+* All API calls must go inside `/services`
+* Do not hardcode API URLs inside components
+* Keep components small and reusable
+* Handle loading and error states properly
+
+---
+
+# 5. BACKEND RULES (Team 1)
+
+## Structure
+
+```id="r0d6xp"
+backend/
+├── routes/
+├── controllers/
+├── models/
+├── database/
+```
+
+## Rules
+
+* Use RESTful API design
+* Keep routes clean and simple
+* Business logic must be in controllers
+* Validate all incoming data
+* Return consistent JSON responses
+
+### Response Format
+
+```json id="l4s2j9"
+{
+  "success": true,
+  "data": {},
+  "message": "optional"
+}
+```
+
+### Error Format
+
+```json id="u1b9wd"
+{
+  "success": false,
+  "error": "Error message"
+}
+```
+
+---
+
+# 6. DATABASE RULES
+
+* Use SQLite only
+* Table names in lowercase
+* Use consistent column naming
+
+Example:
+
+```id="jlwm9t"
+items
+- id
+- name
+- quantity
+- category
+- purchased
+```
+
+* Do not write raw queries everywhere, keep them organized
+
+---
+
+# 7. API RULES
+
+* Use JSON for all requests and responses
+* Follow endpoint naming consistently
+
+Example:
+
+```id="0ax7z9"
+GET    /api/items
+POST   /api/items
+PUT    /api/items/:id
+PATCH  /api/items/:id/toggle
+DELETE /api/items/:id
+```
+
+* Do not change API structure without informing frontend team
+
+---
+
+# 8. GIT RULES
+
+## Branching
+
+* Do NOT work on `master`
+* Work on your team branch
+* Create personal branches for tasks
+
+Example:
+
+```id="3y5x0x"
+team2-dev-branch
+  ├── rishi-ui
+  ├── levy-form
+  ├── sahal-list
+```
+
+---
+
+## Workflow
+
+Before starting work:
+
+```bash id="l9xqhv"
+git checkout team-branch
+git pull origin team-branch
+git checkout your-branch
+git merge team-branch
+```
+
+After work:
+
+```bash id="z3v9cl"
+git add .
+git commit -m "message"
+git push origin your-branch
+```
+
+---
+
+## Rules
+
+* Always pull before starting
+* Only push working code
+* Do not overwrite others' work
+* Use clear commit messages
+
+---
+
+# 9. TESTING RULES (Team 3)
+
+* Test all API endpoints
+* Test edge cases (invalid input)
+* Report bugs clearly
+* Do not modify application code directly
+
+---
+
+# 10. PERFORMANCE RULES (Team 4)
+
+* Test API response times
+* Simulate multiple users
+* Identify slow endpoints
+* Document results clearly
+
+---
+
+# 11. INTEGRATION RULES
+
+* Frontend must follow API contract strictly
+* Backend must not break existing endpoints
+* Changes must be communicated before merging
+* Integration should happen early, not at the end
+
+---
+
+# 12. CODE STYLE RULES
+
+* Use meaningful variable names
+* Avoid long functions
+* Keep indentation consistent
+* Remove unused code
+* Comment only when needed
+
+---
+
+# 13. WHAT TO AVOID
+
+* Hardcoding values
+* Mixing logic and UI
+* Writing everything in one file
+* Changing shared structure without discussion
+* Pushing broken code
+
+---
+
+# 14. SUMMARY
+
+These rules exist to:
+
+* Keep the project organized
+* Reduce conflicts between teams
+* Make development smoother
+* Ensure clean and maintainable code
+
+All teams are expected to follow these guidelines.
+
+---
