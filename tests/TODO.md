@@ -1,28 +1,30 @@
 # TODO (Tests Team 3)
 
 ## Setup
-- Initialize testing framework configuration inside `tests/`.
-- Given the shift from SQLite to MongoDB, decide on test database strategy (e.g., test pointing to a separate `grocery_test` database or using `mongodb-memory-server`).
+- Initialize a testing configuration inside the `tests/` directory (create `package.json` if necessary, or use the root).
+- Install testing utilities such as `vitest` and `supertest` (or `mocha` and `supertest`) as dev dependencies.
+- Create configuration files for the test runner.
+- Build a logical folder structure for test suites (e.g., separation for `api/` and `functional/` scenarios).
 
-## Functional Test Plan Document
-- Create a formal Functional Test Plan (`tests/Functional_Test_Plan.md`) defining the testing strategies for the application.
-- Outline positive test scenarios (Valid Registration, Valid Login, Successfully Creating an Item, Updating an owned Item).
-- Outline negative test scenarios (Invalid Login, Missing DB Fields, Trying to delete an Item owned by a different user, accessing a protected route without a token).
+## Core Development
+- Write an API test for `GET /api/items` to assert it resolves with a `200 OK` status and a successful JSON wrapper.
+- Write an API test for `POST /api/items` to guarantee valid inputs successfully insert and return a `201 Created` or `200 OK`.
+- Write an API test for `PUT /api/items/:id` to verify full updates to an item's details (Name, Quantity, Category) are persisted.
+- Write an API test for `PATCH /api/items/:id/toggle` to ensure the `purchased` boolean properly switches states.
+- Write an API test for `DELETE /api/items/:id` to check the resource is completely erased.
 
-## Core API Tests
-- Write test scripts implementing the Functional Test Plan using Supertest (or chosen framework).
-- Implement User Management tests: Registration endpoint returns 201, Login returns token.
-- Implement Ownership tests: 
-  - User A creates task X. 
-  - User B attempts to edit task X. (Expect 403 Forbidden or 404 Not Found depending on implementation).
-- Implement standard CRUD tests using the authenticated Mongoose database models.
+## Integration
+- Write edge-case API tests for `POST /api/items` (e.g., submitting incomplete data) and assert it returns a `400 Bad Request`.
+- Write edge-case API tests for `PUT` and `DELETE` on a non-existent item ID, ensuring safe failure like `404 Not Found`.
+- Consolidate your testing sequence under a single npm script command (e.g., `"test": "vitest run"`).
 
-## Execution Evidence
-- Run all tests and generate a detailed report output.
-- Save the terminal execution logs or HTML report as Execution Evidence (e.g., `tests/Test_Evidence.txt`).
-- Validate that the new logging middleware implemented by the Backend team outputs correctly during the test runs without crashing.
+## Testing / Validation
+- Execute the test suite repeatedly against the locally running Node.js backend.
+- Record any failing test cases and properly communicate the bugs to the Backend (Team 1) in a clear manner.
+- Re-run failing API tests once the Backend team reports the bugs as fixed.
+- Manually execute a full UI trace mapping to the defined user flows (Add, Edit, Mark Purchased, Delete) to confirm functional correctness.
 
-## Documentation & Demo
-- Update README with precise commands on how to run the automated functional tests.
-- Provide explanations of what the tests cover.
-- Present execution evidence as part of the overall project submission.
+## Finalization
+- Compile all test outcomes into a single test run report.
+- Establish setup/teardown hooks (e.g., clearing the SQLite database before/after runs) so tests do not impact genuine development records.
+- Provide a sign-off explicitly declaring that all core functional features behave according to the PRD.

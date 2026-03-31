@@ -1,31 +1,34 @@
 # TODO (Backend Team 1 & 2)
 
 ## Setup
-- Update `package.json`: Run `npm uninstall sqlite sqlite3` and `npm install mongoose dotenv jsonwebtoken bcryptjs`.
-- Refactor project folder structure (`backend/routes/`, `backend/controllers/`, `backend/models/`, `backend/middleware/`, `backend/config/`).
-- Create `config/db.js` and establish a MongoDB connection using Mongoose.
+- Run `npm init -y` inside the `backend/` directory to generate `package.json`.
+- Install necessary dependencies (`express`, `sqlite3`, `cors`).
+- Create project folder structure (`backend/routes/`, `backend/controllers/`, `backend/models/`, `backend/database/`).
+- Create the entry point `server.js` and initialize a basic Express application.
 
-## User Management & Auth (Team 1/2)
-- Create `models/User.js` with Mongoose (username, password, timestamps).
-- Implement Registration (`POST /api/auth/register`) utilizing `bcryptjs` for secure password hashing.
-- Implement Login (`POST /api/auth/login`) utilizing `jsonwebtoken` to return a sign-in token.
-- Create `middleware/auth.js` to protect routes and extract user info from the `Authorization: Bearer <token>` header.
-
-## MongoDB Data Migration & Ownership (Team 1/2)
-- Recreate the Item model as `models/Item.js` (Acting as the assignment "Task"). Crucially, add a `user` ObjectId reference to enforce ownership.
-- Migrate the SQLite logic in `server.js` to use `Item.find()`, `Item.create()`, etc.
-- In `controllers/itemController.js`, enforce task ownership: A user can only fetch, update, or delete an item if the item's `user` field matches the authenticated user ID.
-
-## Logging Mechanism (Team 1)
-- Create `middleware/logger.js` to log: Timestamp, Method, URL, Status Code, and User Info (if authenticated).
-- Implement an Error Logging mechanism (catch exceptions and write them to a structured file or a dedicated MongoDB `ErrorLogs` collection).
-- Attach logging middleware globally in `server.js`.
+## Core Development
+- Initialize the SQLite database connection in `database/db.js`.
+- Write a bootstrap script in `database/db.js` to create the `items` table if it doesn't already exist (Fields: `id`, `name`, `quantity`, `category`, `purchased` boolean).
+- Create `models/itemModel.js` and implement database abstraction functions (`getAllItems`, `insertItem`, `updateItem`, `togglePurchasedStatus`, `deleteItemById`).
+- Create `controllers/itemController.js` to process incoming request data, enforce business logic, and construct structured JSON responses.
+- Ensure all controllers construct responses strictly in the format: `{ "success": true/false, "data": {...}, "error": "..." }`.
+- Create `routes/itemRoutes.js` and connect HTTP methods to the matching controller functions (`GET /api/items`, `POST /api/items`, `PUT /api/items/:id`, `PATCH /api/items/:id/toggle`, `DELETE /api/items/:id`).
+- Register `itemRoutes.js` inside `server.js` using the `/api` route prefix.
 
 ## Integration
-- Connect Mongoose initialization securely with environment variables inside `server.js`.
-- Start the server and manually verify that user registration works, login issues a token, and items are isolated to the specific logged-in user.
+- Add CORS middleware in `server.js` so that the frontend can successfully communicate with the backend.
+- Add express JSON body-parsing middleware in `server.js` to parse incoming JSON payloads.
+- Start the server and manually verify that every endpoint functions as expected using tools like Postman or cURL.
 
-## Documentation & Demo (All Teams)
-- Update README documentation with exact steps needed to configure `.env` and start MongoDB.
-- Document the new API endpoints (`/api/auth/*`) with examples.
-- Capture demo evidence (Screenshots or a Postman collection export proving CRUD + Auth functionality) to be included in the repository.
+## Testing / Validation
+- Validate `GET /api/items` returns an empty array initially, and a populated array after insertion.
+- Validate `POST /api/items` catches missing required fields (e.g., name missing) and properly returns a `400 Bad Request` with `{ "success": false, "error": "..." }`.
+- Validate `PUT /api/items/:id` and `PATCH /api/items/:id/toggle` accurately modify the designated database record.
+- Validate `DELETE /api/items/:id` removes the correct record from the database.
+- Address any unhandled promise rejections or unsafe raw queries.
+
+## Finalization
+- Remove any hardcoded values or mock data from controllers and models.
+- Abstract any repetitive logic (like error handling format) into helper functions.
+- Review error-handling to guarantee sensitive SQL database errors are never directly leaked in the JSON response payload.
+- Ensure the server runs smoothly on Node.js v18+ without deprecation warnings.
