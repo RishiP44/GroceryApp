@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Editorial Grocer</title>
+    <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <span class="brand-logo">The Editorial Grocer</span>
+            <div class="auth-nav" id="auth-nav">
+                <span class="auth-user-chip hidden" id="auth-user-chip"></span>
+                <button class="auth-btn auth-btn-secondary hidden" id="btn-logout">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section id="view-auth" class="view-section active">
+            <div class="auth-card">
+                <p class="auth-eyebrow">Account Access</p>
+                <h1 class="auth-title">Sign in to your grocery workspace</h1>
+                <p class="auth-subtitle">Each account sees only their own items.</p>
+
+                <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+                    <button class="auth-tab active" id="tab-login" data-auth-tab="login" type="button">Login</button>
+                    <button class="auth-tab" id="tab-register" data-auth-tab="register" type="button">Register</button>
+                </div>
+
+                <form id="login-form" class="auth-form" autocomplete="on">
+                    <div class="form-group">
+                        <label class="form-label" for="login-email">Email</label>
+                        <input type="email" id="login-email" class="editorial-underline input-body" placeholder="you@example.com" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="login-password">Password</label>
+                        <input type="password" id="login-password" class="editorial-underline input-body" minlength="6" required />
+                    </div>
+                    <button type="submit" class="btn-save">Login</button>
+                </form>
+
+                <form id="register-form" class="auth-form hidden" autocomplete="on">
+                    <div class="form-group">
+                        <label class="form-label" for="register-name">Name</label>
+                        <input type="text" id="register-name" class="editorial-underline input-body" placeholder="Your Name" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="register-email">Email</label>
+                        <input type="email" id="register-email" class="editorial-underline input-body" placeholder="you@example.com" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="register-password">Password</label>
+                        <input type="password" id="register-password" class="editorial-underline input-body" minlength="6" required />
+                    </div>
+                    <button type="submit" class="btn-save">Create Account</button>
+                </form>
+
+                <p id="auth-status" class="auth-status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <!-- ==== VIEW: Empty State (Welcome) ==== -->
+        <section id="view-empty" class="view-section">
+            <div class="empty-state">
+                <div class="illustration-wrapper">
+                    <div class="bg-glow"></div>
+                    <div class="illustration-box">
+                        <div class="illustration-inner">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_basket</span>
+                        </div>
+                        <div class="floating-badge">
+                            <span class="material-symbols-outlined">eco</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="max-width: 28rem; text-align: center;">
+                    <h1 class="empty-title">Your fridge is <span>empty.</span></h1>
+                    <p class="empty-desc">Your grocery list is empty. Start adding items to get organized and prepare for your next kitchen moment.</p>
+                </div>
+
+                <!-- Add First Item defaults to opening FAB trigger essentially -->
+                <button class="btn-primary-large" onclick="document.getElementById('fab-add').click();">
+                    <span class="material-symbols-outlined">add_circle</span>
+                    Add First Item
+                </button>
+            </div>
+
+            <!-- Quick Suggestions -->
+            <div class="essentials-section">
+                <h2 class="essentials-title">Common Essentials</h2>
+                <div class="bento-grid">
+                    <button class="bento-card" id="btn-add-eggs">
+                        <span class="material-symbols-outlined text-tertiary">egg</span>
+                        <span class="label">Farm Eggs</span>
+                    </button>
+                    <button class="bento-card" id="btn-add-kale">
+                        <span class="material-symbols-outlined text-tertiary">nutrition</span>
+                        <span class="label">Fresh Kale</span>
+                    </button>
+                    <button class="bento-card wide" id="btn-add-sourdough">
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <span class="material-symbols-outlined text-secondary">bakery_dining</span>
+                            <span class="label">Sourdough Loaf</span>
+                        </div>
+                        <span class="material-symbols-outlined text-primary">add_circle</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==== VIEW: Main List (Populated) ==== -->
+        <section id="view-main" class="view-section">
+            <div class="editorial-gutter list-header">
+                <h1 class="list-title">Weekly Haul</h1>
+                <p class="list-subtitle">Curated essentials for the sustainable kitchen.</p>
+            </div>
+
+            <div class="editorial-gutter category-stats-grid">
+                <div class="stat-card-image">
+                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80" alt="Fresh Produce" />
+                    <span class="stat-label">Produce</span>
+                    <span class="stat-value" id="stat-total">0 Items</span>
+                </div>
+                <div class="stat-right-col">
+                    <div class="stat-mini stat-mini-dairy">
+                        <span>Dairy</span>
+                        <span class="material-symbols-outlined">egg_alt</span>
+                    </div>
+                    <div class="stat-mini stat-mini-pantry">
+                        <span>Pantry</span>
+                        <span class="material-symbols-outlined">bakery_dining</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic List Container -->
+            <div class="editorial-gutter shopping-list" id="shopping-list">
+                <!-- Items populated via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ==== Modal Overlay: Add/Edit Ledger ==== -->
+    <div id="item-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-bg-accent"></div>
+            
+            <header class="modal-header">
+                <h2 class="modal-title">Add to Ledger</h2>
+                <p class="modal-subtitle">New Grocery Entry</p>
+            </header>
+            
+            <form id="add-form" class="modal-form">
+                <div class="form-group">
+                    <label class="form-label" for="name-input">Name</label>
+                    <input type="text" id="name-input" class="editorial-underline input-name" placeholder="e.g. Sourdough Boule" required />
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="qty-input">Quantity</label>
+                        <input type="number" id="qty-input" min="1" class="editorial-underline input-body" placeholder="1" value="1" required />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="cat-select">Category</label>
+                        <div class="select-wrapper">
+                            <select id="cat-select" class="editorial-underline input-body">
+                                <option value="Produce">Produce</option>
+                                <option value="Dairy">Dairy</option>
+                                <option value="Bakery" selected>Bakery</option>
+                                <option value="Meat">Meat</option>
+                                <option value="Household">Household</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span class="material-symbols-outlined">expand_more</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-media">
+                    <div class="modal-media-box">
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL8nVbGXOyuYUB-4Iwh680LOFtNVBxHBjwyoXRkJ2y6TgCOkgNw9O91qboHu8c0b2-Nyjoi7QRKlr0DMA2jyfv6Zq4WOgNkoiCO3fQFRjvQVvLIDMrcABHx6vr7v2KTXVindO_TnLlsdo3i0M_nNLPvALkpektvFoLDGnA6qYOkFeoVOo4SUeH8Z-lMVMi36R0P4HN24-mi1f_cl2BfhaeaxlGtkWSGzsWPfOL_E18iJ-tt64NjxGX9ewenpVjfCwDq4YKL3I8_mUk" alt="Fresh artisan bread" />
+                    </div>
+                    <div class="modal-media-text">
+                        <span class="media-badge">Aesthetic Reference</span>
+                        <p class="media-desc">"Quality over convenience. Look for the darker crust."</p>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="btn-cancel-modal">Cancel</button>
+                    <button type="submit" class="btn-save">Save to Ledger</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button class="fab" id="fab-add" aria-label="Add new item">
+        <div class="fab-inner"></div>
+        <span class="material-symbols-outlined">add</span>
+    </button>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+        <button class="nav-tab active" data-filter="all">
+            <span class="material-symbols-outlined">shutter_speed</span>
+            <span class="tab-label">All Items (<span id="count-total">0</span>)</span>
+        </button>
+        <button class="nav-tab" data-filter="0">
+            <span class="material-symbols-outlined">shopping_basket</span>
+            <span class="tab-label">To Buy</span>
+        </button>
+        <button class="nav-tab" data-filter="1">
+            <span class="material-symbols-outlined">check_circle</span>
+            <span class="tab-label">Purchased</span>
+        </button>
+    </nav>
+
+    <script src="services/api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

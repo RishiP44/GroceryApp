@@ -1,0 +1,24 @@
+{
+  "name": "grocery-shopping-list",
+  "version": "1.0.0",
+  "description": "Node.js + Express + SQLite example app: Grocery Shopping List",
+  "main": "backend/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "npm --prefix A2 run start",
+    "dev": "npm --prefix A2 run dev",
+    "test:api": "npm --prefix A2 run test:api"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb-memory-server": "^11.0.1",
+    "mongoose": "^8.18.0",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
