@@ -226,3 +226,12 @@
     at model.Query.exec (C:\Users\Meeta\OneDrive - Algonquin College\Subjects\5\System Dev and Deploy\FinalProjects\FinalProject-2026W\node_modules\mongoose\lib\query.js:4627:80)
     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
     at async file:///C:/Users/Meeta/OneDrive%20-%20Algonquin%20College/Subjects/5/System%20Dev%20and%20Deploy/FinalProjects/FinalProject-2026W/backend/server.js:368:18
+2026-04-05T18:00:07.706Z | uncaughtException | SyntaxError: Unexpected non-whitespace character after JSON at position 347 (line 2 column 1)
+    at JSON.parse (<anonymous>)
+    at MongoInstance.checkErrorInLine (C:\Users\Meeta\OneDrive - Algonquin College\Subjects\5\System Dev and Deploy\FinalProjects\FinalProject-2026W\A2\node_modules\mongodb-memory-server-core\lib\util\MongoInstance.js:398:41)
+    at MongoInstance.stdoutHandler (C:\Users\Meeta\OneDrive - Algonquin College\Subjects\5\System Dev and Deploy\FinalProjects\FinalProject-2026W\A2\node_modules\mongodb-memory-server-core\lib\util\MongoInstance.js:365:14)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)

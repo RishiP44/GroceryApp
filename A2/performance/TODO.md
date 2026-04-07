@@ -2,30 +2,32 @@
 
 ## --- Phase 1: Assignment 2 (PoC) ---
 
+Status Snapshot (2026-04-05)
+- Team 4 Phase 1 scope: Completed
+- Remaining items in this file under Phase 2 are future backlog
+
 ### Setup
-- Ensure load testing tools (`autocannon`, `k6`, or `JMeter`) are installed in the `performance/` directory.
-- Review the new Mongoose/MongoDB backend architecture over the previous SQLite approach and identify potential bottlenecks (e.g., connection pooling, index usage).
+- Done: k6-based scripts and results are present in `performance/Scripts` and `performance/Results`.
+- Done: architecture/bottleneck analysis documented in `performance/PerformanceTestPlan.md` and `performance/README.md`.
 
 ### Performance Test Plan Document
-- Create a formal Performance Test Plan (`performance/Performance_Test_Plan.md`).
-- Define the baseline parameters you intend to test (e.g., simulating 50-100 concurrent users accessing lists simultaneously).
-- Detail scenarios testing the overhead of the new Authentication flow (`bcrypt` hashing is historically CPU intensive under load).
+- Done: plan created as `performance/PerformanceTestPlan.md`.
+- Done: baseline parameters and scenarios documented.
+- Done: authentication/bcrypt overhead explicitly analyzed.
 
 ### Script Development & Execution
-- Write a basic load test script that hits the `POST /api/auth/login` endpoint to gather a token.
-- Write a script that hits `GET /api/items` with the retrieved token to measure read throughput on MongoDB.
-- Write a script targeting database writes (`POST /api/items`).
-- Execute these load tests against the locally running server.
+- Done: login test script in `performance/Scripts/login-load.js`.
+- Done: read test script in `performance/Scripts/get-items-load.js`.
+- Done: write test script in `performance/Scripts/post-items-load.js`.
+- Done: result exports captured in `performance/Results/*.json`.
 
 ### Summary of Findings
-- Monitor system resources (CPU, Memory, MongoDB connections) during execution.
-- Record key metrics: Requests per second, Median Response Time, 95th Percentile Response Time, Error Rate.
-- Provide a summary of findings explaining how MongoDB handled the load compared to the baseline expectations.
-- Create actionable recommendations for any found performance degradation (e.g., "Add MongoDB indexes to user fields" or "Increase Node.js thread pool").
+- Done: metrics and findings recorded in `performance/README.md`.
+- Done: recommendations documented (indexing, auth optimization, concurrency handling).
 
 ### Documentation & Demo
-- Update README documentation detailing how to execute the performance test script.
-- Provide the generated Summary of Findings as part of the assignment deliverables.
+- Done: performance execution steps and findings included in `performance/README.md`.
+- Done: summary artifacts included in repository for deliverables.
 
 ## --- Phase 2: Final Project ---
 

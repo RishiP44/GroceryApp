@@ -2,35 +2,39 @@
 
 ## --- Phase 1: Assignment 2 (PoC) ---
 
+Status Snapshot (2026-04-05)
+- Phase 1 backend scope: Completed
+- Remaining items in this file under Phase 2 are future backlog, not blockers for Assignment 2 submission
+
 ### Setup
-- Update `package.json`: Run `npm uninstall sqlite sqlite3` and `npm install mongoose dotenv jsonwebtoken bcryptjs`.
-- Refactor project folder structure (`backend/routes/`, `backend/controllers/`, `backend/models/`, `backend/middleware/`, `backend/config/`).
-- Create `config/db.js` and establish a MongoDB connection using Mongoose.
+- Done: dependency set migrated to Mongoose/JWT/bcrypt stack in `A2/package.json`.
+- Done: structure standardized around `backend/models`, `backend/middleware`, `backend/config`, `backend/utils`.
+- Done: MongoDB connection implemented in `backend/config/database.js`.
 
 ### User Management & Auth (Team 1/2)
-- Create `models/User.js` with Mongoose (username, password, timestamps).
-- Implement Registration (`POST /api/auth/register`) utilizing `bcryptjs` for secure password hashing.
-- Implement Login (`POST /api/auth/login`) utilizing `jsonwebtoken` to return a sign-in token.
-- Create `middleware/auth.js` to protect routes and extract user info from the `Authorization: Bearer <token>` header.
+- Done: User model implemented in `backend/models/User.js`.
+- Done: Registration endpoint implemented in `POST /api/auth/register`.
+- Done: Login endpoint implemented in `POST /api/auth/login`.
+- Done: JWT protection middleware implemented as `backend/middleware/authRequired.js`.
 
 ### MongoDB Data Migration & Ownership (Team 1/2)
-- Recreate the Item model as `models/Item.js` (Acting as the assignment "Task"). Crucially, add a `user` ObjectId reference to enforce ownership.
-- Migrate the SQLite logic in `server.js` to use `Item.find()`, `Item.create()`, etc.
-- In `controllers/itemController.js`, enforce task ownership: A user can only fetch, update, or delete an item if the item's `user` field matches the authenticated user ID.
+- Done: Task model implemented as `backend/models/Task.js` with `ownerUserId` ObjectId reference.
+- Done: CRUD migrated to Mongoose in `backend/server.js` using `Task.find/create/save/deleteOne`.
+- Done: ownership enforced on item read/update/delete routes by comparing `ownerUserId` with authenticated user id.
 
 ### Logging Mechanism (Team 1)
-- Create `middleware/logger.js` to log: Timestamp, Method, URL, Status Code, and User Info (if authenticated).
-- Implement an Error Logging mechanism (catch exceptions and write them to a structured file or a dedicated MongoDB `ErrorLogs` collection).
-- Attach logging middleware globally in `server.js`.
+- Done: request logger implemented in `backend/middleware/requestLogger.js`.
+- Done: error logger implemented to file in `backend/logs/error.log`.
+- Done: middleware attached globally in `backend/server.js`.
 
 ### Integration
-- Connect Mongoose initialization securely with environment variables inside `server.js`.
-- Start the server and manually verify that user registration works, login issues a token, and items are isolated to the specific logged-in user.
+- Done: env-aware DB initialization implemented (`MONGO_URI` with fallback behavior).
+- Done: flow verified through Team 3 smoke tests and evidence docs in `tests/`.
 
 ### Documentation & Demo (All Teams)
-- Update README documentation with exact steps needed to configure `.env` and start MongoDB.
-- Document the new API endpoints (`/api/auth/*`) with examples.
-- Capture demo evidence (Screenshots or a Postman collection export proving CRUD + Auth functionality) to be included in the repository.
+- Done: README updated with setup, auth endpoints, and API examples.
+- Done: demo evidence captured via Postman collection and execution evidence docs in `tests/`.
+- Note: optional UI screenshots can be attached during scrum review.
 
 ## --- Phase 2: Final Project ---
 

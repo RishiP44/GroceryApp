@@ -2,6 +2,10 @@
 
 ## --- Phase 1: Assignment 2 (PoC) ---
 
+Status Snapshot (2026-04-05)
+- Team 3 Phase 1 testing scope: Completed
+- Remaining items in this file under Phase 2 are future backlog
+
 ### Team 3 Progress Log
 - Step 1 started on 2026-04-02.
 - Scope freeze artifact created: tests/01-Scope-Freeze.md
@@ -9,7 +13,7 @@
 - Functional test plan created: tests/Functional_Test_Plan.md
 - Functional execution evidence created: tests/Functional_Test_Execution_Evidence.md
 - Postman ownership collection prepared: tests/PostmanOwnershipTests.collection.json
-- Pending: sign-off from Team 1 and Team 2 on branch, endpoints, auth readiness, and logging readiness.
+- Done: Team readiness assumptions captured in `01-Team1-Team2-Confirmation-Checklist.md` and execution proceeded with available integrated branch.
 
 ### Setup
 - Initialize testing framework configuration inside `tests/`.
@@ -32,9 +36,8 @@
 - Completed: logging middleware behavior validated during functional runs.
 
 ### Documentation & Demo
-- Update README with precise commands on how to run the automated functional tests.
-- Provide explanations of what the tests cover.
-- Present execution evidence as part of the overall project submission.
+- Done: README updated with test commands and scope explanation.
+- Done: execution evidence included for submission in `Functional_Test_Execution_Evidence.md`.
 
 ## --- Phase 2: Final Project ---
 

@@ -9,6 +9,32 @@ You can use it in three ways:
 
 The app supports user registration, login, and item ownership so each user only manages their own grocery items.
 
+## Assignment 2 Deliverables (By Team)
+
+This section maps Assignment 2 requirements to repository evidence.
+
+- Team 1/2 (Backend + Auth + Ownership)
+  - `backend/models/User.js`
+  - `backend/models/Task.js`
+  - `backend/middleware/authRequired.js`
+  - `backend/middleware/requestLogger.js`
+  - `backend/config/database.js`
+  - `backend/server.js`
+- Team 3 (Functional Testing)
+  - `tests/Functional_Test_Plan.md`
+  - `tests/Functional_Test_Execution_Evidence.md`
+  - `tests/api-smoke.ps1`
+  - `tests/PostmanOwnershipTests.collection.json`
+- Team 4 (Performance Testing)
+  - `performance/PerformanceTestPlan.md`
+  - `performance/README.md`
+  - `performance/Scripts/login-load.js`
+  - `performance/Scripts/get-items-load.js`
+  - `performance/Scripts/post-items-load.js`
+  - `performance/Results/login-summary.json`
+  - `performance/Results/get-items-summary.json`
+  - `performance/Results/post-items-summary.json`
+
 ## What You Need Before Starting
 
 - Node.js installed
@@ -155,6 +181,57 @@ If `MONGO_URI` is not set, the app uses the built-in persistent Mongo fallback f
 Authorization: Bearer <token>
 ```
 
+### Create Item
+
+- Method: `POST`
+- URL: `/api/items`
+- Header:
+
+```text
+Authorization: Bearer <token>
+```
+
+- Body:
+
+```json
+{
+  "name": "Milk",
+  "quantity": 2,
+  "category": "Dairy"
+}
+```
+
+### Update Item
+
+- Method: `PUT`
+- URL: `/api/items/:id`
+- Header:
+
+```text
+Authorization: Bearer <token>
+```
+
+- Body:
+
+```json
+{
+  "name": "Milk",
+  "quantity": 3,
+  "category": "Dairy",
+  "purchased": true
+}
+```
+
+### Delete Item
+
+- Method: `DELETE`
+- URL: `/api/items/:id`
+- Header:
+
+```text
+Authorization: Bearer <token>
+```
+
 ## Logging
 
 The app writes logs to these files:
@@ -198,3 +275,17 @@ This project includes:
 - Functional test assets for Team 3
 
 Team 4 performance testing is documented elsewhere and is not part of the beginner runbook above.
+
+## Demo Evidence
+
+- Functional smoke execution output: `tests/Functional_Test_Execution_Evidence.md`
+- Ownership test collection: `tests/PostmanOwnershipTests.collection.json`
+- Access and error logs: `backend/logs/access.log`, `backend/logs/error.log`
+- Performance results: `performance/Results/*.json`
+
+## Performance Summary (Team 4)
+
+- `GET /api/items`: stable and successful under configured read load.
+- `POST /api/items`: stable and successful under configured write load.
+- `POST /api/auth/login`: identified as main bottleneck under high concurrency.
+- Recommendations are documented in `performance/README.md` and `performance/PerformanceTestPlan.md`.
