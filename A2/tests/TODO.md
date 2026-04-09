@@ -1,5 +1,45 @@
 # TODO (Tests Team 3)
 
+## --- Sprint 4: Validation & Evaluation ---
+
+Sprint Goal
+- Validate and evaluate all Sprint 3 implementations and the merged Assignment 2 contents.
+- Confirm completed backlog items meet unit, functional, and performance expectations from Sprint 1 and Sprint 2 test plans.
+
+Assignment Deliverables
+- Validation Test Execution Report covering functional and performance evidence.
+- Issue Tracking Verification & Closure Report.
+- Peer Code Review Findings.
+- Updated documentation.
+- Sprint Review & Retrospective Summary.
+
+Team 3: Testing Ownership
+- Execute all unit tests and record pass/fail results.
+- Execute all functional test cases and capture evidence.
+- Verify Sprint 3 features against the functional test plan and the assignment 2 test plan.
+- Confirm issue closure status for bugs found during validation.
+- Update testing documents with results, screenshots, and notes.
+
+Team 4: Performance Ownership
+- Run the performance test scenarios and capture response-time, throughput, and error metrics.
+- Compare results against the Sprint 2 baseline and document any regressions or improvements.
+- Record the load-test configuration, dataset assumptions, and environment details used for each run.
+- Summarize tuning recommendations and outstanding performance risks.
+
+Other Teams / Shared Ownership
+- Peer code review findings should be collected separately from testing evidence.
+- Requirements, design, and general project documentation updates should be tracked separately.
+- Sprint review and retrospective notes should be summarized separately for submission.
+- If new bugs are found outside testing or performance scope, create and log them in the issue tracker before closing the verification report.
+
+Submission Package Structure
+- test-execution/ for functional and performance reports.
+- code-review/ for peer review notes and summaries.
+- issues/ for the updated issue tracker.
+- documentation/ for updated design, requirements, and test docs.
+- screenshots/ for testing and validation evidence.
+- sprint4-summary.pdf for the review and retrospective summary.
+
 ## --- Phase 1: Assignment 2 (PoC) ---
 
 Status Snapshot (2026-04-05)
