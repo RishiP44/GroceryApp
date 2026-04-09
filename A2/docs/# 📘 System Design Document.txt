@@ -2,7 +2,7 @@
 
 **Project:** Grocery Shopping List Application
 **Version:** 1.0
-**Status:** Draft
+**Status:** Updated after Sprint 3
 
 ---
 
@@ -24,7 +24,7 @@ The application follows a 3-layer architecture:
 
 ## Flow:
 
-User → Frontend → Backend API → Database → Backend → Frontend → User
+User → Frontend → Backend API (with JWT auth) → Database → Backend → Frontend → User
 
 ---
 
@@ -69,35 +69,49 @@ Responsible for:
 
 ```id="9a7qpl"
 backend/
-├── routes/
-├── controllers/
+├── server.js (main entry point with routes)
+├── config/
+├── middleware/
 ├── models/
-├── database/
+├── utils/
 ```
 
 ### Key Parts:
 
-* Routes → API endpoints
-* Controllers → logic handling
-* Models → data structure
-* Database → SQLite connection
+* server.js → main server with API routes
+* config/ → configuration files
+* middleware/ → authentication and logging middleware
+* models/ → Mongoose data models
+* utils/ → helper functions
 
 ---
 
 ## 3.3 Database
 
-* SQLite database
-* Stores grocery items
+* MongoDB database (with Mongoose ODM)
+* Stores users and grocery items
 
-### Table: Items
+### Collections:
 
+#### Users
 Fields:
-
-* id (primary key)
+* _id (ObjectId)
 * name
-* quantity
+* email
+* passwordHash
+* createdAt
+* updatedAt
+
+#### Tasks (Grocery Items)
+Fields:
+* _id (ObjectId)
+* ownerUserId (reference to User)
+* name
+* quantity (number)
 * category
 * purchased (boolean)
+* createdAt
+* updatedAt
 
 ---
 
@@ -125,10 +139,10 @@ Responsible for:
 
 ## Example: Add Item
 
-1. User submits form
-2. Frontend sends POST request
-3. Backend validates data
-4. Backend stores in database
+1. User submits form (authenticated)
+2. Frontend sends POST request with JWT token
+3. Backend validates JWT and data
+4. Backend stores item linked to user in database
 5. Backend returns response
 6. Frontend updates UI
 
@@ -141,23 +155,33 @@ Frontend communicates with backend using REST APIs.
 Example:
 
 ```id="r72pf0"
-POST /api/items
+POST /api/auth/register
+POST /api/auth/login
+GET /api/auth/me
 GET /api/items
+POST /api/items
 PUT /api/items/:id
 PATCH /api/items/:id/toggle
 DELETE /api/items/:id
 ```
 
-All communication is JSON-based.
+All communication is JSON-based with JWT authentication for protected routes.
 
 ---
 
 # 6. UI DESIGN (HIGH LEVEL)
 
+## Auth Screens
+
+* Login form (email/password)
+* Register form (name/email/password)
+* User info display
+
 ## Main Screen
 
-* List of grocery items
+* List of user's grocery items
 * Button to add item
+* Logout button
 
 ## Item Row
 
@@ -177,9 +201,11 @@ All communication is JSON-based.
 
 # 7. STATE MANAGEMENT (FRONTEND)
 
+* Store current user info and JWT token
 * Store list of items in memory
 * Update UI after API response
 * Handle loading and error states
+* Manage authentication state
 
 ---
 
@@ -199,9 +225,11 @@ All communication is JSON-based.
 
 # 9. SECURITY CONSIDERATIONS
 
-* Input validation (prevent SQL injection)
-* Data sanitization
-* Basic secure API handling
+* JWT token-based authentication
+* Password hashing with bcrypt
+* Input validation and sanitization
+* Authorization middleware for protected routes
+* Secure API handling with Bearer tokens
 
 ---
 

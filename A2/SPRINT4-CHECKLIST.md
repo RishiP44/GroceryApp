@@ -22,8 +22,8 @@
 ## Other Teams / Shared (after code testing is done)
 
 - [ ] Peer code review findings
-- [ ] Update design and requirements docs
-- [ ] Write Sprint 4 summary report
+- [x] Update design and requirements docs
+- [x] Write Sprint 4 summary report
 - [ ] Collect test evidence screenshots
 - [ ] Close all verified issues in issue tracker
 
