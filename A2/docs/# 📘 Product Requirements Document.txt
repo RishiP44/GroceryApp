@@ -2,7 +2,7 @@
 
 **Project:** Grocery Shopping List Application
 **Version:** 1.0
-**Status:** Draft
+**Status:** Updated after Sprint 3
 
 ---
 
@@ -12,6 +12,7 @@ The Grocery Shopping List application is a web-based system that allows users to
 
 Users can:
 
+* Register and login to their accounts
 * Add grocery items
 * Edit or delete items
 * Mark items as purchased
@@ -25,7 +26,7 @@ The system is designed to be lightweight, responsive, and easy to use.
 
 Managing grocery lists manually or through notes can be inefficient. Users often forget items, lose track of purchased items, or lack a structured way to organize their list.
 
-This application solves that by providing a centralized and interactive system to manage grocery items.
+This application solves that by providing a centralized and interactive system to manage grocery items with user accounts for personalization.
 
 ---
 
@@ -36,6 +37,7 @@ This application solves that by providing a centralized and interactive system t
 * Provide a simple interface for managing grocery items
 * Ensure fast and reliable CRUD operations
 * Maintain persistent storage of data
+* Secure user authentication and authorization
 
 ## Secondary Goals
 
@@ -51,13 +53,33 @@ This application solves that by providing a centralized and interactive system t
 * Individuals managing daily groceries
 * Small households
 
-No authentication is required in the base version.
+Users must authenticate to access their personal grocery lists.
 
 ---
 
 # 5. FEATURES (FUNCTIONAL REQUIREMENTS)
 
-## 5.1 Core Features
+## 5.1 Authentication Features
+
+### User Registration
+
+* User can create an account with:
+
+  * Name
+  * Email
+  * Password
+
+### User Login
+
+* User can login with email and password
+* Receives JWT token for session management
+
+### User Session
+
+* User remains logged in across browser sessions
+* Automatic logout on token expiration
+
+## 5.2 Core Features
 
 ### Add Item
 
@@ -83,18 +105,20 @@ No authentication is required in the base version.
 
 ### View Items
 
-* Display all grocery items
+* Display all user's grocery items
 
 ### Filter Items
 
 * Filter by:
 
+  * All items
   * Purchased
   * Not purchased
 
 ### Data Persistence
 
-* All data is stored in SQLite database
+* All data is stored in MongoDB database
+* Data is user-specific and secure
 
 ---
 
@@ -113,10 +137,11 @@ No authentication is required in the base version.
 ## Basic Flow
 
 1. User opens application
-2. User views existing grocery list
-3. User adds or edits items
-4. User marks items as purchased
-5. User deletes items when needed
+2. User registers or logs in
+3. User views existing grocery list
+4. User adds or edits items
+5. User marks items as purchased
+6. User deletes items when needed
 
 ---
 
@@ -124,15 +149,15 @@ No authentication is required in the base version.
 
 ## In Scope
 
+* User authentication and authorization
 * CRUD operations for grocery items
 * Basic filtering
-* Local database storage
+* MongoDB database storage
 * REST API
 
 ## Out of Scope (Future Scope)
 
-* User authentication
-* Cloud database
+* Cloud database (using local MongoDB)
 * Real-time updates
 * Notifications
 * Analytics dashboard
@@ -153,8 +178,8 @@ The project is considered successful if:
 
 # 10. CONSTRAINTS
 
-* SQLite used as local database
-* No authentication in base version
+* MongoDB used as local database
+* JWT-based authentication implemented
 * Offline/local deployment supported
 
 ---
@@ -177,7 +202,6 @@ The project is considered successful if:
 
 # 13. FUTURE ENHANCEMENTS
 
-* User login and authentication
 * Cloud database integration
 * Real-time updates (WebSockets)
 * Mobile optimization
