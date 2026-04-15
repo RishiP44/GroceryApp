@@ -1,0 +1,219 @@
+# 📘 Product Requirements Document (PRD)
+
+**Project:** Grocery Shopping List Application
+**Version:** 1.0
+**Status:** Updated after Sprint 3
+
+---
+
+# 1. PRODUCT OVERVIEW
+
+The Grocery Shopping List application is a web-based system that allows users to manage their grocery items in a simple and organized way.
+
+Users can:
+
+* Register and login to their accounts
+* Add grocery items
+* Edit or delete items
+* Mark items as purchased
+* View and filter items
+
+The system is designed to be lightweight, responsive, and easy to use.
+
+---
+
+# 2. PROBLEM STATEMENT
+
+Managing grocery lists manually or through notes can be inefficient. Users often forget items, lose track of purchased items, or lack a structured way to organize their list.
+
+This application solves that by providing a centralized and interactive system to manage grocery items with user accounts for personalization.
+
+---
+
+# 3. GOALS & OBJECTIVES
+
+## Primary Goals
+
+* Provide a simple interface for managing grocery items
+* Ensure fast and reliable CRUD operations
+* Maintain persistent storage of data
+* Secure user authentication and authorization
+
+## Secondary Goals
+
+* Enable clean separation between frontend and backend
+* Support future scalability and enhancements
+* Ensure system is testable and maintainable
+
+---
+
+# 4. TARGET USERS
+
+* Students
+* Individuals managing daily groceries
+* Small households
+
+Users must authenticate to access their personal grocery lists.
+
+---
+
+# 5. FEATURES (FUNCTIONAL REQUIREMENTS)
+
+## 5.1 Authentication Features
+
+### User Registration
+
+* User can create an account with:
+
+  * Name
+  * Email
+  * Password
+
+### User Login
+
+* User can login with email and password
+* Receives JWT token for session management
+
+### User Session
+
+* User remains logged in across browser sessions
+* Automatic logout on token expiration
+
+## 5.2 Core Features
+
+### Add Item
+
+* User can add a grocery item with:
+
+  * Name
+  * Quantity
+  * Category
+
+### Edit Item
+
+* User can update item details
+
+### Delete Item
+
+* User can remove an item from the list
+
+### Mark as Purchased
+
+* User can toggle item status:
+
+  * Purchased / Not Purchased
+
+### View Items
+
+* Display all user's grocery items
+
+### Filter Items
+
+* Filter by:
+
+  * All items
+  * Purchased
+  * Not purchased
+
+### Data Persistence
+
+* All data is stored in MongoDB database
+* Data is user-specific and secure
+
+---
+
+# 6. NON-FUNCTIONAL REQUIREMENTS
+
+* API response time should be under 200ms (normal load)
+* Application should support at least 50 concurrent users
+* Frontend must be responsive (mobile-friendly)
+* Code should be modular and maintainable
+* System should run on Node.js (v18+)
+
+---
+
+# 7. USER FLOW
+
+## Basic Flow
+
+1. User opens application
+2. User registers or logs in
+3. User views existing grocery list
+4. User adds or edits items
+5. User marks items as purchased
+6. User deletes items when needed
+
+---
+
+# 8. SYSTEM SCOPE
+
+## In Scope
+
+* User authentication and authorization
+* CRUD operations for grocery items
+* Basic filtering
+* MongoDB database storage
+* REST API
+
+## Out of Scope (Future Scope)
+
+* Cloud database (using local MongoDB)
+* Real-time updates
+* Notifications
+* Analytics dashboard
+
+---
+
+# 9. SUCCESS CRITERIA
+
+The project is considered successful if:
+
+* All core features work correctly
+* Frontend and backend integrate without issues
+* Test cases pass (functional testing)
+* Performance requirements are met
+* Code is organized and follows defined rules
+
+---
+
+# 10. CONSTRAINTS
+
+* MongoDB used as local database
+* JWT-based authentication implemented
+* Offline/local deployment supported
+
+---
+
+# 11. ASSUMPTIONS
+
+* Users have basic understanding of web applications
+* Backend API will be available for frontend integration
+* Teams will follow shared documentation and workflow
+
+---
+
+# 12. DEPENDENCIES
+
+* Frontend depends on backend API availability
+* Testing depends on stable feature implementation
+* Performance testing depends on deployed system
+
+---
+
+# 13. FUTURE ENHANCEMENTS
+
+* Cloud database integration
+* Real-time updates (WebSockets)
+* Mobile optimization
+* Notifications and reminders
+* Multi-user collaboration
+
+---
+
+# 14. SUMMARY
+
+This project focuses on building a simple but complete full-stack application with clear team responsibilities, structured workflow, and proper integration between components.
+
+The PRD defines what needs to be built, while other documents (API, Tech Rules, Design) define how it will be built.
+
+---
