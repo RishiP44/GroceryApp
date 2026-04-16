@@ -18,7 +18,9 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Main view elements
     const listContainer = document.getElementById('shopping-list');
-    const statTotal = document.getElementById('stat-total');
+    const statProduce = document.getElementById('stat-produce');
+    const statDairy = document.getElementById('stat-dairy');
+    const statBakery = document.getElementById('stat-bakery');
     const countTotal = document.getElementById('count-total');
     
     // Modal Elements
@@ -180,7 +182,14 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderItems(items) {
         listContainer.innerHTML = '';
         
-        if (statTotal) statTotal.textContent = `${items.length} Items`;
+        // Calculate category counts
+        const produceCount = items.filter(i => (i.category || '').toLowerCase() === 'produce').length;
+        const dairyCount = items.filter(i => (i.category || '').toLowerCase() === 'dairy').length;
+        const bakeryCount = items.filter(i => (i.category || '').toLowerCase() === 'bakery').length;
+
+        if (statProduce) statProduce.textContent = `${produceCount} Item${produceCount !== 1 ? 's' : ''}`;
+        if (statDairy) statDairy.textContent = `${dairyCount} Item${dairyCount !== 1 ? 's' : ''}`;
+        if (statBakery) statBakery.textContent = `${bakeryCount} Item${bakeryCount !== 1 ? 's' : ''}`;
         if (countTotal) countTotal.textContent = items.length;
 
         items.forEach(item => {

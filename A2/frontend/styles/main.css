@@ -463,6 +463,16 @@ h1, h2, h3, h4, p { margin: 0; }
     font-family: var(--font-headline);
     font-weight: 700;
 }
+.stat-mini-info {
+    display: flex;
+    flex-direction: column;
+}
+.stat-mini-value {
+    font-size: 1.125rem;
+    line-height: 1;
+    margin-top: 0.125rem;
+}
+
 .stat-mini-dairy { background-color: var(--secondary-container); color: var(--on-secondary-container); }
 .stat-mini-pantry { background-color: var(--tertiary-container); color: var(--on-tertiary-container); }
 
