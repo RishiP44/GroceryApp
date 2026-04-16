@@ -23,4 +23,12 @@ const taskSchema = new mongoose.Schema(
     }
 );
 
+// Compound indexes for common query patterns
+taskSchema.index({ ownerUserId: 1, purchased: 1 }, { name: "user_purchased_index" }); // Filter by user and status
+taskSchema.index({ ownerUserId: 1, createdAt: -1 }, { name: "user_created_index" }); // Sort by creation date
+taskSchema.index({ ownerUserId: 1, category: 1 }, { name: "user_category_index" }); // Filter by user and category
+taskSchema.index({ purchased: 1 }, { name: "purchased_index" }); // Filter by purchase status
+taskSchema.index({ category: 1 }, { name: "category_index" }); // Filter by category
+taskSchema.index({ ownerUserId: 1, purchased: 1, createdAt: -1 }, { name: "user_purchased_created_index" }); // Complex sort query
+
 export const Task = mongoose.model("Task", taskSchema);

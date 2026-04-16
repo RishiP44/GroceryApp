@@ -20,4 +20,8 @@ const userSchema = new mongoose.Schema(
     }
 );
 
+// Explicit indexes for performance optimization
+userSchema.index({ email: 1 }, { name: "email_index" }); // Email lookups (auth queries)
+userSchema.index({ createdAt: -1 }, { name: "created_at_index" }); // User creation timestamp
+
 export const User = mongoose.model("User", userSchema);

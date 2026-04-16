@@ -1,106 +1,77 @@
-# Grocery Shopping List App
+# Grocery Shopping List Application
 
-This is a beginner-friendly grocery list web app.
+## Overview
+A full-stack web application for managing grocery shopping lists. Users can register, log in, and securely manage their grocery items with features like item categorization, quantity tracking, and purchase status. The system is designed for clarity, modularity, and ease of integration.
 
-You can use it in three ways:
-- Browser UI for normal use
-- Terminal for API testing
-- Postman for direct API testing
+---
 
-The app supports user registration, login, and item ownership so each user only manages their own grocery items.
+## Architecture
+The application follows a 3-layer architecture:
+- **Frontend (Presentation Layer):** User interface and client-side logic
+- **Backend (Logic Layer):** API endpoints, business logic, and data validation
+- **Database (Data Layer):** Persistent storage using MongoDB
 
-## What You Need Before Starting
+**Typical Flow:**
+User → Frontend → Backend API (JWT auth) → Database → Backend → Frontend → User
 
-- Node.js installed
-- PowerShell or another terminal
-- A browser like Chrome or Edge
-- Postman if you want to test APIs without the terminal
+---
 
-## Project Files You Will Use
+## Folder Structure & Key Components
 
-- [backend/server.js](backend/server.js) - backend server and API
-- [frontend/index.html](frontend/index.html) - browser UI
-- [frontend/app.js](frontend/app.js) - frontend behavior
-- [tests/UiTesting.md](tests/UiTesting.md) - browser testing instructions
-- [tests/TerminalTesting.md](tests/TerminalTesting.md) - terminal testing instructions
-- [tests/PostmanTesting.md](tests/PostmanTesting.md) - Postman testing instructions
-- [tests/Functional_Test_Plan.md](tests/Functional_Test_Plan.md) - functional test plan
-- [tests/Functional_Test_Execution_Evidence.md](tests/Functional_Test_Execution_Evidence.md) - execution evidence
+- **frontend/** — User interface, API integration, and state management ([frontend/README.md](frontend/README.md))
+- **backend/** — RESTful API, authentication, and business logic ([backend/README.md](backend/README.md))
+- **tests/** — Unit, integration, and functional tests, test plans, and guides ([tests/README.md](tests/README.md))
+- **performance/** — Load, spike, and endurance testing assets ([performance/README.md](performance/README.md))
+- **data/** — Local MongoDB data files for development/testing
+- **docs/** — System design, requirements, and planning documentation
 
-## Quick Start for Beginners
+---
 
-If you are new, follow these steps exactly.
+## Core Features
+- User registration and login with secure JWT authentication
+- Add, edit, delete, and categorize grocery items
+- Real-time UI updates after API actions
+- Robust error handling and validation
+- Automated and manual testing for quality assurance
+- Performance testing to ensure scalability and reliability
 
-### 1. Open the project folder
+---
 
-Open the folder that contains this README in VS Code or File Explorer.
+## Getting Started
+1. Make sure you have Node.js and MongoDB installed.
+2. Open the `A2/` folder in VS Code or your editor.
+3. In a terminal, run:
+   ```sh
+   npm install
+   npm run dev
+   ```
+   This will start the backend and serve the UI at [http://localhost:3000](http://localhost:3000).
+4. Open your browser and go to [http://localhost:3000](http://localhost:3000).
+5. Register, log in, and start managing your grocery items!
 
-### 2. Install the dependencies
+---
 
-Open a terminal in the project folder and run:
+## API Overview
+All API communication is JSON-based and protected routes require a JWT Bearer token.
 
-```powershell
-npm install
-```
+Example endpoints:
+- `POST /api/auth/register` — Register a new user
+- `POST /api/auth/login` — User login
+- `GET /api/items` — Retrieve user's grocery items
+- `POST /api/items` — Add a new item
+- `PUT /api/items/:id` — Update an item
+- `DELETE /api/items/:id` — Delete an item
 
-### 3. Start the app
+---
 
-Run this in the terminal:
+## Testing & Documentation
 
-```powershell
-npm run dev
-```
+- For UI, terminal, and Postman testing instructions, see [tests/TESTING-GUIDE.md](tests/TESTING-GUIDE.md)
+- For API smoke and automation tests, see [tests/api-smoke.ps1](tests/api-smoke.ps1) and [tests/PostmanOwnershipTests.collection.json](tests/PostmanOwnershipTests.collection.json)
+- For performance testing, see [performance/README.md](performance/README.md)
+- For detailed system design and requirements, see [docs/](docs/)
 
-Leave this terminal open. It runs the backend and serves the browser UI.
-
-### 4. Open the browser
-
-Go to:
-
-```text
-http://localhost:3000
-```
-
-If the page loads, the app is running.
-
-## How to Use the App
-
-1. Open the browser UI.
-2. Register a new account.
-3. Log in with that account.
-4. Add grocery items.
-5. Edit or delete items.
-6. Refresh the page to confirm your session behaves correctly.
-
-## Testing Options
-
-### Browser UI Testing
-
-Use the browser when you want to check the visual app.
-
-See:
-- [tests/UiTesting.md](tests/UiTesting.md)
-
-### Terminal API Testing
-
-Use the terminal when you want to test the backend directly.
-
-Run:
-
-```powershell
-npm run test:api
-```
-
-See:
-- [tests/TerminalTesting.md](tests/TerminalTesting.md)
-
-### Postman API Testing
-
-Use Postman when you want to send API requests with headers like Bearer tokens.
-
-See:
-- [tests/PostmanTesting.md](tests/PostmanTesting.md)
-- [tests/PostmanOwnershipTests.collection.json](tests/PostmanOwnershipTests.collection.json)
+---
 
 ## Environment Settings
 
@@ -115,58 +86,6 @@ MONGO_URI=mongodb://127.0.0.1:27017/groceryapp
 ```
 
 If `MONGO_URI` is not set, the app uses the built-in persistent Mongo fallback for local testing.
-
-## API Examples
-
-### Register
-
-- Method: `POST`
-- URL: `/api/auth/register`
-- Body:
-
-```json
-{
-  "name": "Alice",
-  "email": "alice@example.com",
-  "password": "password123"
-}
-```
-
-### Login
-
-- Method: `POST`
-- URL: `/api/auth/login`
-- Body:
-
-```json
-{
-  "email": "alice@example.com",
-  "password": "password123"
-}
-```
-
-### Get My Items
-
-- Method: `GET`
-- URL: `/api/items`
-- Header:
-
-```text
-Authorization: Bearer <token>
-```
-
-## Logging
-
-The app writes logs to these files:
-- `backend/logs/access.log`
-- `backend/logs/error.log`
-
-Access logs include:
-- timestamp
-- method
-- URL
-- status
-- authenticated user if available
 
 ## Troubleshooting
 
@@ -198,3 +117,20 @@ This project includes:
 - Functional test assets for Team 3
 
 Team 4 performance testing is documented elsewhere and is not part of the beginner runbook above.
+
+## Demo Evidence
+
+- Functional smoke execution output: `tests/Functional_Test_Execution_Evidence.md`
+- Ownership test collection: `tests/PostmanOwnershipTests.collection.json`
+- Access and error logs: `backend/logs/access.log`, `backend/logs/error.log`
+- Performance results: `performance/Results/*.json`
+
+## Performance Summary (Team 4)
+
+- `GET /api/items`: stable and successful under configured read load.
+- `POST /api/items`: stable and successful under configured write load.
+- `POST /api/auth/login`: identified as main bottleneck under high concurrency.
+- Recommendations are documented in `performance/README.md` and `performance/PerformanceTestPlan.md`.
+
+## License
+This project is for educational purposes.

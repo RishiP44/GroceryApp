@@ -1,0 +1,146 @@
+{
+    "metrics": {
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 11448,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_reqs": {
+            "count": 11448,
+            "rate": 187.15824461895483
+        },
+        "data_received": {
+            "count": 260841331,
+            "rate": 4264378.5494437255
+        },
+        "checks": {
+            "passes": 22692,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "http_req_duration": {
+            "p(95)": 227.65288,
+            "avg": 66.64021120719752,
+            "min": 1.0251,
+            "med": 32.70285,
+            "max": 595.5442,
+            "p(90)": 176.54507000000004,
+            "thresholds": {
+                "p(95)<1000": false
+            }
+        },
+        "http_req_tls_handshaking": {
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0
+        },
+        "http_req_receiving": {
+            "avg": 0.27573001397624003,
+            "min": 0,
+            "med": 0,
+            "max": 20.3285,
+            "p(90)": 0.8855600000000002,
+            "p(95)": 1.002465
+        },
+        "http_req_waiting": {
+            "avg": 66.3567221174002,
+            "min": 1.0171,
+            "med": 32.58725,
+            "max": 595.5442,
+            "p(90)": 176.05781000000005,
+            "p(95)": 227.38989999999984
+        },
+        "http_req_blocked": {
+            "med": 0,
+            "max": 9.6052,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.015343501048218017,
+            "min": 0
+        },
+        "http_req_sending": {
+            "p(95)": 0,
+            "avg": 0.0077590758211041255,
+            "min": 0,
+            "med": 0,
+            "max": 25.1247,
+            "p(90)": 0
+        },
+        "vus": {
+            "value": 1,
+            "min": 0,
+            "max": 200
+        },
+        "data_sent": {
+            "count": 4483501,
+            "rate": 73298.75759148573
+        },
+        "iterations": {
+            "count": 11346,
+            "rate": 185.49069212497045
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 227.65288,
+            "avg": 66.64021120719752,
+            "min": 1.0251,
+            "med": 32.70285,
+            "max": 595.5442,
+            "p(90)": 176.54507000000004
+        },
+        "http_req_connecting": {
+            "min": 0,
+            "med": 0,
+            "max": 9.6052,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.012982381201956671
+        },
+        "vus_max": {
+            "value": 200,
+            "min": 200,
+            "max": 200
+        },
+        "iteration_duration": {
+            "med": 536.5455,
+            "max": 1096.1019,
+            "p(90)": 677.87565,
+            "p(95)": 729.09605,
+            "avg": 568.6862675304069,
+            "min": 501.6116
+        }
+    },
+    "setup_data": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZGIyMzYxY2EzZGQ2OTNlZjQ1NTBkYSIsImVtYWlsIjoicGVyZnNwaWtlQGV4YW1wbGUuY29tIiwibmFtZSI6IlBlcmZvcm1hbmNlIFNwaWtlIFVzZXIiLCJpYXQiOjE3NzU5NjkxMjIsImV4cCI6MTc3NjU3MzkyMn0.1PxsPxx5viVCNtk2TEOTWP4NubzGX1h5VBdm2QyVNUo"
+    },
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "spike GET /api/items status is 200": {
+                    "fails": 0,
+                    "name": "spike GET /api/items status is 200",
+                    "path": "::spike GET /api/items status is 200",
+                    "id": "3a2f5753dab01ce02f35504fc02689c0",
+                    "passes": 11346
+                },
+                "spike GET /api/items returns array": {
+                    "name": "spike GET /api/items returns array",
+                    "path": "::spike GET /api/items returns array",
+                    "id": "dd3f6ddd10453cb8c3d11db6d6075a33",
+                    "passes": 11346,
+                    "fails": 0
+                }
+            },
+        "name": "",
+        "path": ""
+    }
+}

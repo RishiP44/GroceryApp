@@ -4,6 +4,7 @@ import morgan from "morgan";
 import path from "path";
 import fs from "fs";
 import { fileURLToPath } from "url";
+import bcryptjs from "bcryptjs";
 
 import { PORT, AUTO_SEED_TASKS, FRONTEND_DIR, FALLBACK_DB_DIR } from "./config/appConfig.js";
 import { connectDatabase, disconnectDatabase } from "./config/database.js";
@@ -19,7 +20,41 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 
-app.use(cors());
+// Response wrapper to ensure all success responses match API contract format
+const success = (data, message = null) => ({
+    success: true,
+    data,
+    ...(message && { message })
+});
+
+// Configure CORS to allow only known frontend origins
+const allowedOrigins = [
+    'http://localhost:3000',
+    'http://localhost:5173',
+    'http://127.0.0.1:3000',
+    'http://127.0.0.1:5173'
+];
+
+// In production, add the actual frontend origin from environment variable if available
+const nodeEnv = process.env.NODE_ENV || 'development';
+if (nodeEnv === 'production' && process.env.FRONTEND_URL) {
+    allowedOrigins.push(process.env.FRONTEND_URL);
+}
+
+const corsOptions = {
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error('Not allowed by CORS'));
+        }
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+};
+
+app.use(cors(corsOptions));
 app.use(express.json());
 app.use(morgan("dev"));
 app.use(requestLogger);
@@ -54,8 +89,7 @@ async function seedInitialDataIfEnabled() {
 }
 
 app.get("/api", (_req, res) => {
-    res.json({
-        ok: true,
+    res.json(success({
         routes: [
             "POST /api/auth/register",
             "POST /api/auth/login",
@@ -68,7 +102,7 @@ app.get("/api", (_req, res) => {
             "DELETE /api/items/:id",
             "GET /api/health"
         ]
-    });
+    }));
 });
 
 app.post("/api/auth/register", asyncHandler(async (req, res) => {
@@ -89,8 +123,7 @@ app.post("/api/auth/register", asyncHandler(async (req, res) => {
         return res.status(409).json({ error: "email already exists" });
     }
 
-    const bcrypt = await import("bcryptjs");
-    const passwordHash = await bcrypt.default.hash(password, 10);
+    const passwordHash = await bcryptjs.hash(password, 10);
     const user = await User.create({
         name: name.trim(),
         email: normalizedEmail,
@@ -112,13 +145,13 @@ app.post("/api/auth/login", asyncHandler(async (req, res) => {
     }
 
     const normalizedEmail = String(email).trim().toLowerCase();
-    const user = await User.findOne({ email: normalizedEmail });
+    // Use select() to exclude unnecessary fields early - optimization for hot path
+    const user = await User.findOne({ email: normalizedEmail }).select("+passwordHash");
     if (!user) {
         return res.status(401).json({ error: "invalid credentials" });
     }
 
-    const bcrypt = await import("bcryptjs");
-    const valid = await bcrypt.default.compare(password, user.passwordHash);
+    const valid = await bcryptjs.compare(password, user.passwordHash);
     if (!valid) {
         return res.status(401).json({ error: "invalid credentials" });
     }
@@ -132,11 +165,14 @@ app.post("/api/auth/login", asyncHandler(async (req, res) => {
 }));
 
 app.get("/api/auth/me", authRequired, asyncHandler(async (req, res) => {
-    const user = await User.findById(req.user.id);
+    // Use lean() for read-only query - returns plain JS object, faster than Mongoose document
+    const user = await User.findById(req.user.id).lean();
     if (!user) {
         return res.status(404).json({ error: "User not found" });
     }
-    return res.json({ user: user.toJSON() });
+    // When using lean(), manually transform response to exclude passwordHash
+    const { passwordHash, ...userData } = user;
+    return res.json({ user: userData });
 }));
 
 app.get("/api/items", authRequired, asyncHandler(async (req, res) => {
@@ -146,15 +182,18 @@ app.get("/api/items", authRequired, asyncHandler(async (req, res) => {
         filter.purchased = purchased === "1";
     }
 
-    const items = await Task.find(filter).sort({ purchased: 1, createdAt: -1 });
+    // Use lean() for faster read-only query; indexes will optimize filtering and sorting
+    const items = await Task.find(filter).sort({ purchased: 1, createdAt: -1 }).lean();
     return res.json(items);
 }));
 
 app.get("/api/items/:id", authRequired, asyncHandler(async (req, res) => {
-    const item = await Task.findById(req.params.id);
+    // Use lean() for faster read-only query
+    const item = await Task.findById(req.params.id).lean();
     if (!item) {
         return res.status(404).json({ error: "Item not found" });
     }
+    // Compare ownerUserId directly (lean() returns plain object with string conversion needed)
     if (item.ownerUserId.toString() !== req.user.id) {
         return res.status(403).json({ error: "Forbidden: not item owner" });
     }
@@ -200,7 +239,20 @@ app.put("/api/items/:id", authRequired, asyncHandler(async (req, res) => {
         return res.status(400).json({ error: "purchased must be boolean-ish (0/1/true/false)" });
     }
 
-    const item = await Task.findById(req.params.id);
+    // Build update object only with fields that were provided
+    const updateFields = {};
+    if (name !== undefined) updateFields.name = name.trim();
+    if (quantity !== undefined) updateFields.quantity = Number(quantity);
+    if (category !== undefined) updateFields.category = String(category).trim();
+    if (purchased !== undefined) updateFields.purchased = purchased === true || purchased === 1;
+
+    // Use findByIdAndUpdate for atomic operation - hot path optimization
+    const item = await Task.findByIdAndUpdate(
+        req.params.id,
+        updateFields,
+        { new: true, runValidators: true }
+    );
+
     if (!item) {
         return res.status(404).json({ error: "Item not found" });
     }
@@ -208,17 +260,12 @@ app.put("/api/items/:id", authRequired, asyncHandler(async (req, res) => {
         return res.status(403).json({ error: "Forbidden: not item owner" });
     }
 
-    if (name !== undefined) item.name = name.trim();
-    if (quantity !== undefined) item.quantity = Number(quantity);
-    if (category !== undefined) item.category = String(category).trim();
-    if (purchased !== undefined) item.purchased = purchased === true || purchased === 1;
-
-    await item.save();
     return res.json(item);
 }));
 
 app.patch("/api/items/:id/toggle", authRequired, asyncHandler(async (req, res) => {
-    const item = await Task.findById(req.params.id);
+    // Fetch item to check ownership and get current purchased status
+    const item = await Task.findById(req.params.id).lean();
     if (!item) {
         return res.status(404).json({ error: "Item not found" });
     }
@@ -226,13 +273,19 @@ app.patch("/api/items/:id/toggle", authRequired, asyncHandler(async (req, res) =
         return res.status(403).json({ error: "Forbidden: not item owner" });
     }
 
-    item.purchased = !item.purchased;
-    await item.save();
-    return res.json(item);
+    // Use findByIdAndUpdate with toggled value - atomic operation for hot path
+    const updatedItem = await Task.findByIdAndUpdate(
+        req.params.id,
+        { purchased: !item.purchased },
+        { new: true }
+    );
+
+    return res.json(updatedItem);
 }));
 
 app.delete("/api/items/:id", authRequired, asyncHandler(async (req, res) => {
-    const item = await Task.findById(req.params.id);
+    // Use lean() for ownership check - read-only operation
+    const item = await Task.findById(req.params.id).lean();
     if (!item) {
         return res.status(404).json({ error: "Item not found" });
     }
@@ -240,11 +293,12 @@ app.delete("/api/items/:id", authRequired, asyncHandler(async (req, res) => {
         return res.status(403).json({ error: "Forbidden: not item owner" });
     }
 
-    await item.deleteOne();
+    // Use findByIdAndDelete for atomic deletion - hot path optimization
+    await Task.findByIdAndDelete(req.params.id);
     return res.status(204).end();
 }));
 
-app.get("/api/health", (_req, res) => res.json({ ok: true }));
+app.get("/api/health", (_req, res) => res.json(success({ status: "ok" }, "Health check passed")));
 
 app.use((err, req, res, _next) => {
     logError(err, `${req.method} ${req.originalUrl}`);

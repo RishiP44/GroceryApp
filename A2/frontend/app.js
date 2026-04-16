@@ -40,10 +40,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterButtons = document.querySelectorAll('.nav-tab');
 
     let currentFilter = 'all';
+    let editingItemId = null;
     let currentUser = null;
     const AUTH_LOGIN_HASH = '#auth/login';
     const AUTH_REGISTER_HASH = '#auth/register';
     const APP_HASH = '#app';
+    
 
     // State management
     async function init() {
@@ -166,12 +168,14 @@ document.addEventListener('DOMContentLoaded', () => {
         modalOverlay.classList.add('open');
         nameInput.focus();
     }
-    
-    function closeModal() {
-        modalOverlay.classList.remove('open');
-        addForm.reset();
-        qtyInput.value = 1;
-    }
+            
+            function closeModal() {
+            modalOverlay.classList.remove('open');
+            addForm.reset();
+            qtyInput.value = 1;
+            editingItemId = null;
+            document.querySelector('.modal-title').textContent = 'Add to Ledger';
+        }
 
     function renderItems(items) {
         listContainer.innerHTML = '';
@@ -184,28 +188,33 @@ document.addEventListener('DOMContentLoaded', () => {
             
             const wrapper = document.createElement('div');
             wrapper.className = `list-item-wrapper ${isPurchased ? 'purchased' : ''}`;
-            
-            wrapper.innerHTML = `
-                <div class="list-item">
-                    <button class="checkbox-btn" aria-label="Toggle purchased">
-                        <span class="material-symbols-outlined">${isPurchased ? 'check_circle' : 'check'}</span>
-                    </button>
-                    <div class="item-details">
-                        <div class="item-row-top">
-                            <span class="item-name">${escapeHTML(item.name)}</span>
-                            <span class="item-cat">${escapeHTML(item.category || 'Other')}</span>
-                        </div>
-                        <div class="item-meta">
-                            ${item.quantity} Unit${item.quantity > 1 ? 's' : ''}
-                        </div>
-                    </div>
-                    <div class="item-actions">
-                        <button class="icon-btn danger btn-del" aria-label="Delete item">
-                            <span class="material-symbols-outlined">delete</span>
+                        wrapper.innerHTML = `
+                    <div class="list-item">
+                        <button class="checkbox-btn" aria-label="Toggle purchased">
+                            <span class="material-symbols-outlined">${isPurchased ? 'check_circle' : 'check'}</span>
                         </button>
+
+                        <div class="item-details">
+                            <div class="item-row-top">
+                                <span class="item-name">${escapeHTML(item.name)}</span>
+                                <span class="item-cat">${escapeHTML(item.category || 'Other')}</span>
+                            </div>
+                            <div class="item-meta">
+                                ${item.quantity} Unit${item.quantity > 1 ? 's' : ''}
+                            </div>
+                        </div>
+
+                        <div class="item-actions">
+                            <button class="icon-btn btn-edit" aria-label="Edit item">
+                                <span class="material-symbols-outlined">edit</span>
+                            </button>
+
+                            <button class="icon-btn danger btn-del" aria-label="Delete item">
+                                <span class="material-symbols-outlined">delete</span>
+                            </button>
+                        </div>
                     </div>
-                </div>
-            `;
+                `;
 
             const toggleBtn = wrapper.querySelector('.checkbox-btn');
             toggleBtn.addEventListener('click', async () => {
@@ -220,6 +229,23 @@ document.addEventListener('DOMContentLoaded', () => {
                     loadItems();
                 }
             });
+            const editBtn = wrapper.querySelector('.btn-edit');
+
+            editBtn.addEventListener('click', () => {
+                        console.log("EDIT CLICKED"); // debug
+
+                        editingItemId = item.id;
+
+                        // Fill modal
+                        nameInput.value = item.name;
+                        qtyInput.value = item.quantity;
+                        catSelect.value = item.category || 'Other';
+
+                        // Change title
+                        document.querySelector('.modal-title').textContent = 'Edit Item';
+
+                        openModal();
+                    });
 
             listContainer.appendChild(wrapper);
         });
@@ -306,8 +332,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 const category = catSelect.value;
                 if (!name) return;
 
-                await window.ApiService.addItem({ name, quantity, category });
+                if (editingItemId) {
+                    await window.ApiService.updateItem(editingItemId, {
+                        name,
+                        quantity,
+                        category
+                    });
+                } else {
+                    await window.ApiService.addItem({ name, quantity, category });
+                }
                 closeModal();
+                editingItemId = null;
+                document.querySelector('.modal-title').textContent = 'Add to Ledger';
                 loadItems();
             });
         }
