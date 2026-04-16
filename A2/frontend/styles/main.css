@@ -279,19 +279,21 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 
 .illustration-inner {
-    width: 8rem; height: 8rem;
+    width: 12rem; height: 12rem;
     background-color: white;
-    border-radius: 1rem;
+    border-radius: 1.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: var(--botanical-shadow);
     transform: rotate(6deg);
+    overflow: hidden;
 }
 
-.illustration-inner .material-symbols-outlined {
-    font-size: 3.75rem;
-    color: var(--primary);
+.illustration-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .floating-badge {
