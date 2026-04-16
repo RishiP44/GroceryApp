@@ -218,14 +218,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const toggleBtn = wrapper.querySelector('.checkbox-btn');
             toggleBtn.addEventListener('click', async () => {
-                await window.ApiService.toggleItem(item.id);
+                await window.ApiService.toggleItem(item.id || item._id);
                 loadItems();
             });
 
             const delBtn = wrapper.querySelector('.btn-del');
             delBtn.addEventListener('click', async () => {
                 if(confirm(`Delete "${item.name}"?`)) {
-                    await window.ApiService.deleteItem(item.id);
+                    await window.ApiService.deleteItem(item.id || item._id);
                     loadItems();
                 }
             });
@@ -234,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
             editBtn.addEventListener('click', () => {
                         console.log("EDIT CLICKED"); // debug
 
-                        editingItemId = item.id;
+                        editingItemId = item.id || item._id;
 
                         // Fill modal
                         nameInput.value = item.name;

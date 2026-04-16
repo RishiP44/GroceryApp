@@ -183,13 +183,13 @@ app.get("/api/items", authRequired, asyncHandler(async (req, res) => {
     }
 
     // Use lean() for faster read-only query; indexes will optimize filtering and sorting
-    const items = await Task.find(filter).sort({ purchased: 1, createdAt: -1 }).lean();
+    const items = await Task.find(filter).sort({ purchased: 1, createdAt: -1 });
     return res.json(items);
 }));
 
 app.get("/api/items/:id", authRequired, asyncHandler(async (req, res) => {
     // Use lean() for faster read-only query
-    const item = await Task.findById(req.params.id).lean();
+    const item = await Task.findById(req.params.id);
     if (!item) {
         return res.status(404).json({ error: "Item not found" });
     }
