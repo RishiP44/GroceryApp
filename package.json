@@ -7,7 +7,8 @@
   "scripts": {
     "start": "npm --prefix A2 run start",
     "dev": "npm --prefix A2 run dev",
-    "test:api": "npm --prefix A2 run test:api"
+    "test:api": "npm --prefix A2 run test:api",
+    "test:postman": "newman run tests/PostmanOwnershipTests.collection.json"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -19,6 +20,7 @@
     "morgan": "^1.10.0"
   },
   "devDependencies": {
+    "newman": "^6.2.2",
     "nodemon": "^3.1.0"
   }
 }
