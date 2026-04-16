@@ -97,11 +97,11 @@
 
 ## Other Teams / Shared
 
-- [x] Peer code review findings (see `Peer_Code_Review_Report_FinalProject_2026W.docx`)
-- [x] Design/requirements docs updated (see S4 Design and Requirements Changes.md, PRD, System Design, API Contract, Tech Rules)
-- [x] Sprint 4 summary report written (see S4 Sprint Summary Report.md)
-- [x] Test evidence screenshots collected (see unitTests/)
-- [x] All verified issues closed (see ISSUE-TRACKER-SP4.md)
+- ✅ Peer code review findings (see `Peer_Code_Review_Report_FinalProject_2026W.docx`)
+- ✅ Design/requirements docs updated (see S4 Design and Requirements Changes.md, PRD, System Design, API Contract, Tech Rules)
+- ✅ Sprint 4 summary report written (see S4 Sprint Summary Report.md)
+- ✅ Test evidence screenshots collected (see unitTests/)
+- ✅ All verified issues closed (see ISSUE-TRACKER-SP4.md)
 
 ---
 
