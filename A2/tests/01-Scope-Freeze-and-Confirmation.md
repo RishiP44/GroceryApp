@@ -125,4 +125,6 @@ Team 1 and Team 2 action on this mismatch:
 
 ## Evidence Snapshot (Team 3)
 
-[Add evidence and signatures here as needed]
+[`unit_test/`](https://github.com/ProfRRC-AC-CST8411/FinalProject-2026W/tree/team3-dev-branch/A2/tests/unitTests):
+- [`unit_test/jsonTest`](https://github.com/ProfRRC-AC-CST8411/FinalProject-2026W/tree/team3-dev-branch/A2/tests/unitTests/jsonTest)
+- [`unit_test/normalTest`](https://github.com/ProfRRC-AC-CST8411/FinalProject-2026W/tree/team3-dev-branch/A2/tests/unitTests/normalTest)
