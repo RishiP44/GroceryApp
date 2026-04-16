@@ -5,7 +5,7 @@ Welcome! This guide is for new contributors and reviewers. It explains how to ge
 ---
 
 ## 1. Professor & Teams
-- **Professor:** [Add Professor Name Here]
+- **Product / Full-Stack Lead:** Professor
 - **Team 1:** Backend Development
 - **Team 2:** Frontend Development
 - **Team 3:** Testing & Quality Assurance
