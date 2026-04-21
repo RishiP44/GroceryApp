@@ -41,9 +41,11 @@ This frontend is a simple, modular web client built with vanilla JavaScript, HTM
 - Clean, modular code structure
 - Separation of concerns (UI, API, styling)
 - Secure token management for authentication
-- Automated frontend tests
+- Automated frontend tests (see [Testing Guide](./TESTING.md))
 - Responsive and accessible design
 
 ---
 
 For API details and backend setup, see the main project README or API contract documentation.
+For details on running and writing tests, refer to the [Frontend Testing Guide](./TESTING.md).
+
