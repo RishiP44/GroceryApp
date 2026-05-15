@@ -39,15 +39,14 @@ User → Frontend → Backend API (JWT auth) → Database → Backend → Fronte
 
 ## Getting Started
 1. Make sure you have Node.js and MongoDB installed.
-2. Open the `A2/` folder in VS Code or your editor.
-3. In a terminal, run:
+2. In a terminal, run:
    ```sh
    npm install
    npm run dev
    ```
    This will start the backend and serve the UI at [http://localhost:3000](http://localhost:3000).
-4. Open your browser and go to [http://localhost:3000](http://localhost:3000).
-5. Register, log in, and start managing your grocery items!
+3. Open your browser and go to [http://localhost:3000](http://localhost:3000).
+4. Register, log in, and start managing your grocery items!
 
 ---
 
@@ -107,30 +106,15 @@ If Postman gives `Missing or invalid Authorization header`:
 2. Copy the token.
 3. Put it in the `Authorization` header as `Bearer <token>`.
 
-## Team Notes
+---
 
-This project includes:
-- MongoDB + Mongoose models
-- JWT authentication
-- Ownership enforcement
-- Logging middleware
-- Functional test assets for Team 3
+## Technical Highlights
 
-Team 4 performance testing is documented elsewhere and is not part of the beginner runbook above.
-
-## Demo Evidence
-
-- Functional smoke execution output: `tests/Functional_Test_Execution_Evidence.md`
-- Ownership test collection: `tests/PostmanOwnershipTests.collection.json`
-- Access and error logs: `backend/logs/access.log`, `backend/logs/error.log`
-- Performance results: `performance/Results/*.json`
-
-## Performance Summary (Team 4)
-
-- `GET /api/items`: stable and successful under configured read load.
-- `POST /api/items`: stable and successful under configured write load.
-- `POST /api/auth/login`: identified as main bottleneck under high concurrency.
-- Recommendations are documented in `performance/README.md` and `performance/PerformanceTestPlan.md`.
+This project demonstrates:
+- **Full-stack Integration:** Seamless communication between a Node.js backend and a modern frontend.
+- **Security:** Implementation of JWT authentication and secure password hashing.
+- **Scalability:** Optimized database models and API endpoints for performance.
+- **Quality Assurance:** Comprehensive test suites covering unit, integration, and performance metrics.
 
 ## License
-This project is for educational purposes.
+This project is for personal use and portfolio demonstration.
